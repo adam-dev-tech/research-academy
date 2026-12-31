@@ -1,0 +1,34 @@
+PASS Unavailable native storage is announced; notes survive in-session navigation
+PASS All 64 lessons render with 192 questions, 64 four-step maps, and their source links
+PASS Quiz grading, feedback, retry state, and best/latest distinction
+PASS Bookmarks, reviewed progress, escaped notes, and in-session restoration
+PASS Vocabulary explanations and visual-map controls
+PASS Full-text search and dialog keyboard close
+PASS Workbook draft editing and retrieval
+PASS 231-term glossary filtering and working flashcards
+PASS All eight lab screens render valid default states
+PASS Descriptive lab rejects invalid data and handles one-value spread
+PASS Confusion-matrix metrics, undefined denominator, and negative-count guard
+PASS 40-interval confidence simulation and invalid-seed handling
+PASS Feasibility gates cannot turn a self-rating into approval
+PASS Timeline presets and eight labeled workstreams
+PASS Qualitative coding inputs, defense prompts, timer start and reset
+PASS Actual JSON backup download contains notes, quiz state, workbook and lab drafts
+PASS Invalid backup rejection, confirmed restore, field validation, and HTML/prototype safety
+PASS Save/load serialization across a new document using a Storage test double (not native persistence)
+PASS Dark theme and reading text-size controls
+PASS No page-width overflow on eight screens at widths 320, 390, 768, and 1440
+PASS Mobile navigation opens, closes, and removes hidden links from keyboard focus
+PASS All four cases, 27 sources, publishing guide, and complete printable reader
+PASS No JavaScript page errors and no external requests during the tested standalone session
+
+23 browser regression checks passed.
+PASS: reversible anchor patch, duplicate anchor rejection, wrong-base rejection
+PASS: four fictional designs, visual stage map, progress and cleared self-checks
+PASS: ethics warning, storage writes (mock) and text-only handling
+PASS: JSON and Markdown export, reset, restore, invalid import preserves work
+PASS: responsive widths 390/768/1280, no external requests or page errors (assets injected into about:blank; storage mocked)
+PASS: original and previous-patch fixture preserve original bytes; unknown base rejected
+PASS: practice isolation, screening validation, record editing, filtering, theme aggregation, search log, safe text rendering
+PASS: JSON backup, practice-free Markdown evidence list, reset, restore, invalid backup rejection
+PASS: 390/768/1280 px, no browser errors or external requests (injected assets; mocked storage)

@@ -1,0 +1,30 @@
+/* Run: node tests/math.test.cjs. No external packages. */
+'use strict';
+const assert = require('node:assert/strict');
+const M = require('../assets/math.js');
+let passed=0;
+function test(name,fn){fn();passed++;console.log('PASS '+name);}
+const close=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
+test('Parse commas, whitespace, negative and scientific notation',()=>assert.deepEqual(M.parseNumbers('2, 4; -6 1e2'),[2,4,-6,100]));
+test('Reject empty input',()=>assert.throws(()=>M.parseNumbers('   ')));
+test('Reject malformed numeric tokens',()=>assert.throws(()=>M.parseNumbers('2, 4abc, 6')));
+test('Reject NaN and infinity',()=>{assert.throws(()=>M.parseNumbers('NaN'));assert.throws(()=>M.parseNumbers('Infinity'));});
+test('Reject too many values',()=>assert.throws(()=>M.parseNumbers(Array(201).fill(1).join(','))));
+test('Mean, median, sample SD for 2 4 6',()=>{const r=M.describe([2,4,6]);assert.equal(r.mean,4);assert.equal(r.median,4);assert.equal(r.sd,2);});
+test('Even-count median',()=>assert.equal(M.describe([9,1,3,5]).median,4));
+test('One value has undefined sample SD',()=>assert.equal(M.describe([3]).sd,null));
+test('Empty descriptive array rejected',()=>assert.throws(()=>M.describe([])));
+test('Constant values have zero sample SD',()=>assert.equal(M.describe([3,3,3]).sd,0));
+test('Negative values supported',()=>assert.equal(M.describe([-6,-4,-2]).mean,-4));
+test('Default comparison: post difference 17, difference in change 0',()=>assert.deepEqual(M.compare(50,65,67,82),{postDifference:17,aGain:15,bGain:15,gainDifference:0}));
+test('Comparison range validation',()=>assert.throws(()=>M.compare(0,101,0,0)));
+test('Default classification metrics',()=>{const r=M.confusion(8,2,2,88);close(r.accuracy,.96);close(r.precision,.8);close(r.recall,.8);close(r.f1,.8);});
+test('All zero counts: every ratio undefined',()=>{const r=M.confusion(0,0,0,0);assert.equal(r.accuracy,null);assert.equal(r.precision,null);assert.equal(r.recall,null);assert.equal(r.f1,null);});
+test('High accuracy can coexist with zero recall',()=>{const r=M.confusion(0,0,10,990);close(r.accuracy,.99);assert.equal(r.recall,0);assert.equal(r.precision,null);assert.equal(r.f1,0);});
+test('Negative or fractional classification counts rejected',()=>{assert.throws(()=>M.confusion(-1,1,1,1));assert.throws(()=>M.confusion(.5,1,1,1));});
+test('Same random seed reproduces intervals',()=>assert.deepEqual(M.confidence(30,2026),M.confidence(30,2026)));
+test('Changed seed changes intervals',()=>assert.notDeepEqual(M.confidence(30,2026).intervals,M.confidence(30,2027).intervals));
+test('Forty intervals and internally correct coverage count',()=>{const r=M.confidence(30,2026);assert.equal(r.intervals.length,40);assert.equal(r.covered,r.intervals.filter(v=>v.low<=70&&v.high>=70).length);});
+test('Quadrupled sample size halves known-sigma interval margin',()=>close(M.confidence(120,2026).halfWidth,M.confidence(30,2026).halfWidth/2));
+test('Sample size and seed validation',()=>{assert.throws(()=>M.confidence(0,1));assert.throws(()=>M.confidence(30,-1));assert.throws(()=>M.confidence(30,1.1));});
+console.log(`\n${passed} numerical tests passed.`);

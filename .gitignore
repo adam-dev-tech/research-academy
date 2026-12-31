@@ -1,0 +1,19 @@
+# Local development caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
+.venv/
+venv/
+# Notebook exports and private research material must never be public.
+thesis-academy-private-*.json
+thesis-academy-private-*.md
+thesis-private-*.md
+private/
+exports/
+.env
+# This is a convenience, not a security boundary or a deletion of Git history.
+
+private-thesis-workspace*.json
+private-thesis-draft*.md

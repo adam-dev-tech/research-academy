@@ -1,0 +1,14 @@
+{
+  "edition": "1.0",
+  "lessons": 64,
+  "phases": 16,
+  "quiz_questions": 192,
+  "conceptual_maps": 64,
+  "glossary_terms": 231,
+  "templates": 24,
+  "case_studies": 4,
+  "defense_prompts": 40,
+  "resources": 27,
+  "approximate_content_words": 45806,
+  "word_count_note": "Approximate words across authored content fields; includes goals, questions, templates and source descriptions, excludes source URLs and metadata. Not page count."
+}

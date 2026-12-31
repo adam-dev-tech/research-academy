@@ -1,0 +1,2 @@
+# Ultimate edition — initial integration
+Preserves V3 book data, studios, workspace and print edition. Adds 12 introductory tracks with examples, exercises, search, completion filtering, local notes, separate JSON backup and a statistics chart. This is not a full implementation of every proposed version: advanced courses, executable programming, unified backup and full browser testing remain outstanding. No external deployment. Five new Node assertions, 22 original numerical tests and 12 workspace assertions passed.

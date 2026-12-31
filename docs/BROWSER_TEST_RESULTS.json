@@ -1,0 +1,38 @@
+{
+  "browser": "Chromium 144.0.7559.96",
+  "mode": "HTML embedded into about:blank via Playwright set_content",
+  "passed_checks": [
+    "Unavailable native storage is announced; notes survive in-session navigation",
+    "All 64 lessons render with 192 questions, 64 four-step maps, and their source links",
+    "Quiz grading, feedback, retry state, and best/latest distinction",
+    "Bookmarks, reviewed progress, escaped notes, and in-session restoration",
+    "Vocabulary explanations and visual-map controls",
+    "Full-text search and dialog keyboard close",
+    "Workbook draft editing and retrieval",
+    "231-term glossary filtering and working flashcards",
+    "All eight lab screens render valid default states",
+    "Descriptive lab rejects invalid data and handles one-value spread",
+    "Confusion-matrix metrics, undefined denominator, and negative-count guard",
+    "40-interval confidence simulation and invalid-seed handling",
+    "Feasibility gates cannot turn a self-rating into approval",
+    "Timeline presets and eight labeled workstreams",
+    "Qualitative coding inputs, defense prompts, timer start and reset",
+    "Actual JSON backup download contains notes, quiz state, workbook and lab drafts",
+    "Invalid backup rejection, confirmed restore, field validation, and HTML/prototype safety",
+    "Save/load serialization across a new document using a Storage test double (not native persistence)",
+    "Dark theme and reading text-size controls",
+    "No page-width overflow on eight screens at widths 320, 390, 768, and 1440",
+    "Mobile navigation opens, closes, and removes hidden links from keyboard focus",
+    "All four cases, 27 sources, publishing guide, and complete printable reader",
+    "No JavaScript page errors and no external requests during the tested standalone session"
+  ],
+  "check_count": 23,
+  "javascript_errors": [],
+  "external_requests": [],
+  "limitations": [
+    "Managed browser policy blocks file and HTTP URL navigation, so native file:// opening and real GitHub Pages deployment were not end-to-end tested.",
+    "The unavailable native storage path was tested; save/load persistence logic was tested with an in-memory Storage test double, not native browser persistence.",
+    "Viewport checks are not tests on physical mobile devices.",
+    "No Safari, Firefox, formal accessibility audit, classroom effectiveness study, or university-specific approval check was performed."
+  ]
+}
